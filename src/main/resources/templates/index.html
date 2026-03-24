@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能文档合并系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>智能文档合并系统</h1>
+        <p>上传多篇文档，自动语义去重合并，生成结构化结果</p>
+    </header>
+
+    <section class="card">
+        <h2>系统自检</h2>
+        <button onclick="checkHealth()">检查本地模型环境</button>
+        <div id="healthBox" class="health-box"></div>
+    </section>
+
+    <section class="card">
+        <h2>1. 上传文档</h2>
+        <input type="file" id="files" multiple>
+        <button onclick="uploadFiles()">上传</button>
+        <div id="uploadResult"></div>
+    </section>
+
+    <section class="card">
+        <h2>2. 已上传文件</h2>
+        <button onclick="loadFiles()">刷新文件列表</button>
+        <ul id="fileList"></ul>
+    </section>
+
+    <section class="card">
+        <h2>3. 创建合并任务</h2>
+        <input id="taskName" placeholder="请输入任务名称" />
+        <p>在下方勾选文件后创建任务</p>
+        <button onclick="createTask()">创建任务</button>
+        <div id="taskCreateResult"></div>
+    </section>
+
+    <section class="card">
+        <h2>4. 合并任务</h2>
+        <button onclick="loadTasks()">刷新任务列表</button>
+        <div id="taskList"></div>
+    </section>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>

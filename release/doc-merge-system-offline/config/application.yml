@@ -1,0 +1,27 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/db/docmerge;MODE=MySQL;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+app:
+  upload-dir: ./data/uploads
+  export-dir: ./data/exports
+  semantic-threshold: 0.82
+  semantic:
+    mode: embedding
+    enable-llm-merge: true
+  ollama:
+    enabled: true
+    base-url: http://127.0.0.1:11434
+    embedding-model: qwen3-embedding:0.6b
+    chat-model: qwen2.5:7b
+    timeout-seconds: 120
